@@ -1,0 +1,72 @@
+{
+  "name": "error-sound-alert",
+  "displayName": "Error Sound Alert",
+  "description": "Plays a sound alert whenever an error is detected in the integrated terminal.",
+  "version": "0.1.0",
+  "publisher": "0xsaugat",
+  "engines": {
+    "vscode": "^1.56.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "error",
+    "sound",
+    "alert",
+    "terminal",
+    "notification"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Error Sound Alert",
+      "properties": {
+        "errorSoundAlert.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the error sound alert."
+        },
+        "errorSoundAlert.errorPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "error",
+            "failed",
+            "exception",
+            "fatal",
+            "traceback"
+          ],
+          "description": "List of keywords (case-insensitive) that trigger the sound alert."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "errorSoundAlert.enable",
+        "title": "Error Sound Alert: Enable"
+      },
+      {
+        "command": "errorSoundAlert.disable",
+        "title": "Error Sound Alert: Disable"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint extension.js",
+    "test": "node test/extension.test.js"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xsaugat/faahh.git"
+  }
+}
